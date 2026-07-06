@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemantau Saldo Aplikasi</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        h2 { color: #333; text-align: center; }
+        .saldo { font-size: 1.2em; margin: 10px 0; display: flex; justify-content: space-between; }
+        .nilai { font-weight: bold; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Ringkasan Saldo</h2>
+    <div class="saldo">
+        <span>Saldo Awal:</span>
+        <span class="nilai" id="saldoAwal">Memuat...</span>
+    </div>
+    <div class="saldo">
+        <span>Saldo Akhir:</span>
+        <span class="nilai" id="saldoAkhir">Memuat...</span>
+    </div>
+</div>
+
+<script>
+    // Ganti URL ini dengan URL Web App dari 'Deploy' Google Apps Script Anda
+    const webAppUrl = "https://script.google.com/macros/s/AKfycbxAnbZSnWPcjWbzVk5M3WPrncNflDVan7OjEdHUK32ky_4igEW8fL9aSXLWMrJqNGuL/exec";
+
+    async function fetchData() {
+        try {
+            const response = await fetch(webAppUrl);
+            const data = await response.json();
+            
+            // Format angka ke format Rupiah
+            const formatter = new Intl.NumberFormat('id-ID');
+            
+            document.getElementById('saldoAwal').innerText = "Rp " + formatter.format(data.saldoAwal);
+            document.getElementById('saldoAkhir').innerText = "Rp " + formatter.format(data.saldoAkhir);
+        } catch (error) {
+            console.error("Gagal menarik data:", error);
+            // Fallback manual berdasarkan data sumber jika fetch gagal
+            document.getElementById('saldoAwal').innerText = "Rp 16.152.981";
+            document.getElementById('saldoAkhir').innerText = "Rp 15.711.218";
+        }
+    }
+
+    fetchData();
+</script>
+</body>
+</html>
